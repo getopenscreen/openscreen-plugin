@@ -16,13 +16,13 @@ OpenScreen is a free, open-source (MIT) screen recorder and video editor for Win
 
 ## What the plugin runs, sends and fetches
 
-- **Uses OpenScreen's tools when the agent already has them.** The skills install nothing and change no settings: if the tools are missing, Claude says so and links to OpenScreen's documentation. Nothing needs an account.
+- **Uses the OpenScreen tools already available in the session.** Claude tells you when a tool is missing and leaves your settings unchanged.
 - **Records the window you choose.** The recording and the project stay on your machine. The exported video leaves it only when you share it, as below.
-- **Attaches the video to a pull request** with `gh`, on the repository you work in, when you ask for a pull request video.
+- **Prepares a video for a pull request.** Claude asks for your approval before sharing it.
 - **Drafts a post on X** for a launch demo, and posts it only after your explicit yes.
 
 ## Use it
 
-Install it from Claude's plugin directory. With OpenScreen's tools available to Claude, ask Claude for a demo, for example: *make a 30-second demo of the new export dialog and add it to my PR*.
+With OpenScreen's tools available to Claude, ask Claude for a demo, for example: *make a 30-second demo of the new export dialog and add it to my PR*.
 
 Documentation: [Letting an agent make the whole video](https://getopenscreen.com/docs/ai-editing/#letting-an-agent-make-the-whole-video).

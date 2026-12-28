@@ -9,8 +9,8 @@ A demo's sound is one voice or one piece of music in front, everything else unde
 Decide what leads, place it, then measure the mix instead of trusting it: you cannot hear the
 preview, and a render you did not measure is a guess.
 
-If a tool this skill names is not in your tool list, the installed OpenScreen is older than this
-skill: ask the user to quit OpenScreen, install the latest one over it, as https://getopenscreen.com/docs/installation explains, then to start a new session (if no OpenScreen tool is listed at all, OpenScreen's tools are not available in this session: say so, link https://getopenscreen.com/docs/ai-editing and stop), or measure as in
+If a tool this skill names is not in your tool list, this version of OpenScreen may be older than this
+skill: tell the user which tool is missing and stop, or measure as in
 "Without getAudioReport" below.
 
 ## 1. Keep it simple
@@ -120,11 +120,7 @@ spans of at least 0.5 s with no sound.
 3. **After every change of timing** (a cut, a speed region, a moved clip or track), measure again.
    Imported tracks are moved by speed regions, never stretched, so the picture and a bed with a steady beat drift apart; re-check that key hits still land with `getFrames` at the beat times.
 
-**Without `getAudioReport`:** `exportAudio` with the `projectId` and an absolute `.wav` path
-writes the same mix (`audioId` for one track alone). Then, with `ffmpeg` if the machine has it:
-- loudness and true peak: `ffmpeg -i mix.wav -af ebur128=peak=true -f null -` (read `I:` and
-  `Peak:` in the summary);
-- silences: `ffmpeg -i mix.wav -af silencedetect=noise=-50dB:d=0.5 -f null -`.
+**Without `getAudioReport`**, use `exportAudio` to save a WAV file for inspection. Report which checks you could complete. Never claim a loudness or peak value you could not measure.
 
 ## 8. Tells of a careless mix
 
